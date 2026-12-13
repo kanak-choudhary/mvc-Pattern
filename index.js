@@ -11,35 +11,7 @@ const PORT = 5000;
 // Middleware
 app.use(express.json());
 
-// 1. Student Schema
-const studentSchema = new mongoose.Schema({
-    name: {
-        type: String,
-        required: true
-    },
 
-    email: {
-        type: String,
-        required: true,
-        
-    },
-
-    age: {
-        type: Number,
-        required: true
-    },
-
-    course: {
-        type: String,
-        required: true
-    }
-
-}, {
-    timestamps: true
-});
-
-// 2. Student Model
-const Student = mongoose.model("Student", studentSchema);
 
 
 // 3. CREATE STUDENT - POST
