@@ -3,8 +3,10 @@ const connectMongoDb = require("./config/db");
 const { logReqRes } = require("./middlewares");
 const userRouter = require("./routes/user");
 
+require("dotenv").config();
+
 const app = express();
-const PORT = process.env.PORT || 8000;
+const PORT = process.env.PORT ||8000;
 
 // Database Connection
 const MONGO_URI = process.env.MONGO_URI ;
@@ -17,6 +19,7 @@ app.use(logReqRes("log.txt")); // Request logging middleware
 
 // Routes
 app.use("/user", userRouter);
+
 
 // Start Server
 app.listen(PORT, () => console.log(`Server Started at PORT: ${PORT}`));

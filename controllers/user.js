@@ -12,13 +12,36 @@ async function handleGetUserById(req, res) {
 }
 
 async function handleUpdateUserById(req, res) {
-  await User.findByIdAndUpdate(req.params.id, { lastName: "Changed" });
-  return res.json({ status: "Success" });
+  try {
+    const body = req.body;
+
+    // Postman ke snake_case keys ko Schema ke camelCase keys se map karein
+    const updateData = {};
+    if (body.first_name) updateData.firstName = body.first_name;
+    if (body.last_name) updateData.lastName = body.last_name;
+    if (body.email) updateData.email = body.email;
+    if (body.gender) updateData.gender = body.gender;
+    if (body.job_title) updateData.jobTitle = body.job_title;
+
+    const updatedUser = await User.findByIdAndUpdate(
+      req.params.id,
+      updateData,
+      { new: true } // Yeh updated document return karega
+    );
+
+    if (!updatedUser) {
+      return res.status(404).json({ error: "User not found in database" });
+    }
+
+    return res.json({ status: "Success", user: updatedUser });
+  } catch (error) {
+    return res.status(400).json({ error: error.message });
+  }
 }
 
 async function handleDeleteUserById(req, res) {
   await User.findByIdAndDelete(req.params.id);
-  return res.json({ status: "Success" });
+  return res.json({ status: " user deleted Successfully" ,id: User._id});
 }
 
 async function handleCreateNewUser(req, res) {
@@ -26,7 +49,7 @@ async function handleCreateNewUser(req, res) {
   if (
     !body ||
     !body.first_name ||
-    !body.last_name ||
+
     !body.email ||
     !body.gender ||
     !body.job_title
