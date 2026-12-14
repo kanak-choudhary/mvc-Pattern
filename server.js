@@ -1,8 +1,7 @@
-
 const express = require("express");
 const mongoose = require("mongoose");
 require("dotenv").config({
-    path: "./atlas-credentials.env"
+    path:".env"
 });
 
 const app = express();
@@ -30,6 +29,7 @@ const startServer = async () => {
         process.exit(1);
     }
 };
+
 
 startServer();
 
