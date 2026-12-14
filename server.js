@@ -1,15 +1,23 @@
 const express = require("express");
-const mongoose = require("mongoose");
-require("dotenv").config({
-    path:".env"
-});
+const connectMongoDb = require("./config/db");
+const { logReqRes } = require("./middlewares");
+const userRouter = require("./routes/user");
 
 const app = express();
-const PORT = 5000;
+const PORT = process.env.PORT || 8000;
 
-// Middleware
-app.use(express.json());
+// Database Connection
+const MONGO_URI = process.env.MONGO_URI ;
+connectMongoDb(MONGO_URI);
 
+// Middlewares
+app.use(express.json()); // JSON payload parse karne ke liye
+app.use(express.urlencoded({ extended: false })); // Form data parse karne ke liye
+app.use(logReqRes("log.txt")); // Request logging middleware
 
+// Routes
+app.use("/user", userRouter);
 
+// Start Server
+app.listen(PORT, () => console.log(`Server Started at PORT: ${PORT}`));
 

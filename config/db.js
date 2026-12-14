@@ -2,9 +2,9 @@ const mongoose = require("mongoose");
 
 mongoose.set("strictQuery", true);
 
-async function connectMongoDb(url) {
+async function connectMongoDb(MONGO_URI) {
   try {
-    await mongoose.connect(process.env.MONGODB_URI, {
+    await mongoose.connect(process.env.MONGO_URI,{
             dbName: "studentDB"
         });
         console.log("MongoDB Connected Successfully!");
