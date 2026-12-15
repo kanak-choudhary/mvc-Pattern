@@ -68,6 +68,7 @@ async function handleCreateNewUser(req, res) {
   return res.status(201).json({ msg: "success", id: result._id });
 }
 
+
 module.exports = {
   handleGetAllUsers,
   handleGetUserById,
