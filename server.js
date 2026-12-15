@@ -2,8 +2,9 @@ const express = require("express");
 const connectMongoDb = require("./config/db");
 const { logReqRes } = require("./middlewares");
 const userRouter = require("./routes/user");
-
+const staticRouter = require("./routes/staticRoute");
 require("dotenv").config();
+const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT ||8000;
@@ -18,11 +19,11 @@ app.use(express.urlencoded({ extended: false })); // Form data parse karne ke li
 app.use(logReqRes("log.txt")); // Request logging middleware
 
 app.set("view engine", "ejs"); // Set EJS as the view engine
-app.set("views", path.resolve("./views")); // Set the views directory
+app.set("views",path.resolve("./views")); // Set the views directory
 
 // Routes
 app.use("/user", userRouter);
-
+app.use("/home",staticRouter);
 
 // Start Server
 app.listen(PORT, () => console.log(`Server Started at PORT: ${PORT}`));

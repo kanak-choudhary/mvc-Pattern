@@ -1,8 +1,10 @@
 const express=require("express")
-const router=express.Router()
+const User = require("../models/user")
+const staticRoute=express.Router()
 
-router.get("/",async (req,res)=>{
-    return res.render("home")
+staticRoute.get("/",async(req,res)=>{
+    const alluser=await User.find({})
+    return res.render("home",{users:alluser})
 })
 
-module.exports=router;
+module.exports=staticRoute;
