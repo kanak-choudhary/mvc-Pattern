@@ -25,9 +25,6 @@ app.set("views",path.resolve("./views")); // Set the views directory
 app.use("/user", userRouter);
 app.use("/home",staticRouter);
 
-
-
-
 // Start Server
 app.listen(PORT, () => console.log(`Server Started at PORT: ${PORT}`));
 
