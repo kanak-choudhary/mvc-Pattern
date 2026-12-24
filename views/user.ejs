@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>user route</title>
+    <style>
+     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+h1, h2, h3, h4, h5,p {
+    font-family: 'Poppins', sans-serif;
+}</style>
+  </head>
+  <body>
+    <h1>User Details</h1>
+
+    <p>First Name: <%= user.firstName %></p>
+    <p>Last Name: <%= user.lastName %></p>
+    <p>Email: <%= user.email %></p>
+    <p>Job Title: <%= user.jobTitle %></p>
+    <p>Gender: <%= user.gender %></p>
+    <p>User UUID: <%= user.userId %></p>
+  </body>
+</html>

@@ -1,8 +1,9 @@
 const express = require("express");
 const connectMongoDb = require("./config/db");
 const { logReqRes } = require("./middlewares");
-const userRouter = require("./routes/user");
+const userRouter = require("./routes/users");
 const staticRouter = require("./routes/staticRoute");
+const userRoute = require("./routes/user");
 require("dotenv").config();
 const path = require("path");
 
@@ -22,10 +23,9 @@ app.set("view engine", "ejs"); // Set EJS as the view engine
 app.set("views",path.resolve("./views")); // Set the views directory
 
 // Routes
-app.use("/user", userRouter);
+app.use("/users", userRouter);
+app.use("/user",userRoute); // User routes
 app.use("/home",staticRouter);
-
-
 
 // Start Server
 app.listen(PORT, () => console.log(`Server Started at PORT: ${PORT}`));

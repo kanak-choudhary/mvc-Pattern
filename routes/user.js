@@ -1,20 +1,24 @@
 const express = require("express");
-const {
-  handleGetAllUsers,
-  handleGetUserById,
-  handleUpdateUserById,
-  handleDeleteUserById,
-  handleCreateNewUser,
-} = require("../controllers/user");
+const User = require("../models/users.js");
 
-const router = express.Router();
+const userRoute = express.Router();
 
-router.route("/").get(handleGetAllUsers).post(handleCreateNewUser);
+userRoute.get("/:userId", async (req, res) => {
+  try {
+    const user = await User.findOne({
+      userId: req.params.userId,
+    });
 
-router
-  .route("/:id")
-  .get(handleGetUserById)
-  .patch(handleUpdateUserById)
-  .delete(handleDeleteUserById);
+    if (!user) {
+      return res.status(404).send("User not found");
+    }
 
-module.exports = router;
+    return res.render("user", { user });
+    
+  } catch (error) {
+    console.error(error);
+    return res.status(500).send("Internal Server Error");
+  }
+});
+
+module.exports = userRoute;
