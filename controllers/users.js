@@ -55,7 +55,7 @@ async function handleGetAllUsers(req, res) {
 async function handleGetUserById(req, res) {
 
 
-  
+
   const user = await User.findOne({ userId: req.params.userId });
   if (!user) return res.status(404).json({ error: "user not found" });
   return res.json(user);
@@ -91,6 +91,8 @@ async function handleUpdateUserById(req, res) {
 }
 // Delete user by ID
 async function handleDeleteUserById(req, res) {
+
+  
   await User.findOneAndDelete({ userId: req.params.userId });
   return res.json({ status: " user deleted Successfully", id: User._id });
 }
