@@ -53,6 +53,8 @@ async function handleGetAllUsers(req, res) {
 
 // Get user by ID
 async function handleGetUserById(req, res) {
+
+  
   const user = await User.findOne({ userId: req.params.userId });
   if (!user) return res.status(404).json({ error: "user not found" });
   return res.json(user);
