@@ -94,10 +94,6 @@ async function handleDeleteUserById(req, res) {
   await User.findOneAndDelete({ userId: req.params.userId });
   return res.json({ status: " user deleted Successfully", id: User._id });
 }
-
-
-
-
 module.exports = {
   handleGetAllUsers,
   handleGetUserById,
