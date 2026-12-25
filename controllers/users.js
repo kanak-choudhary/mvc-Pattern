@@ -95,9 +95,6 @@ async function handleDeleteUserById(req, res) {
   return res.json({ status: " user deleted Successfully", id: User._id });
 }
 
-
-
-
 module.exports = {
   handleGetAllUsers,
   handleGetUserById,
