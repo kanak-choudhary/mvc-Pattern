@@ -91,8 +91,6 @@ async function handleUpdateUserById(req, res) {
 }
 // Delete user by ID
 async function handleDeleteUserById(req, res) {
-
-  
   await User.findOneAndDelete({ userId: req.params.userId });
   return res.json({ status: " user deleted Successfully", id: User._id });
 }
