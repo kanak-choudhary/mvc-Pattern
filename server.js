@@ -32,6 +32,8 @@ app.use("/users", userRouter);
 app.use("/user",userRoute); // User routes
 app.use("/home",staticRouter);
 
+
+
 // Start Server
 app.listen(PORT, () => console.log(`Server Started at PORT: ${PORT}`));
 
