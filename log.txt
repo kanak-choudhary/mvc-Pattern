@@ -218,3 +218,5 @@
 1798053331616:::1 POST: /users/
 
 1798055417884:::1 POST: /users/
+
+1798221873202:::1 GET: /.well-known/appspecific/com.chrome.devtools.json
